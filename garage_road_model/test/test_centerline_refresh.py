@@ -7,7 +7,7 @@ import time
 
 import rclpy
 from capella_ros_msg.msg import LaneCenterPaths
-from garage_road_model.msg import RoadModelArray
+from garage_utils_msgs.msg import RoadModelArray
 from garage_utils_msgs.msg import Polygons
 from geometry_msgs.msg import Point32, Polygon, PoseStamped
 from nav_msgs.msg import Path

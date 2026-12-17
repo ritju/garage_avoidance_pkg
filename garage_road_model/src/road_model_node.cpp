@@ -1,7 +1,7 @@
 #include "garage_road_model/road_end_edges_from_centerlines.hpp"
 #include "garage_road_model/centerlines.hpp"
 
-#include <garage_road_model/msg/road_model_array.hpp>
+#include <garage_utils_msgs/msg/road_model_array.hpp>
 #include <garage_utils_msgs/msg/polygons.hpp>
 #include <nav_msgs/msg/path.hpp>
 #include <rclcpp/rclcpp.hpp>
@@ -44,13 +44,13 @@ geometry_msgs::msg::Polygon toPolygon(const std::vector<Eigen::Vector2d> & point
 }
 
 // 把一条侧边转成道路消息。
-garage_road_model::msg::SideBoundary toSide(const SideBoundary & side)
+garage_utils_msgs::msg::SideBoundary toSide(const SideBoundary & side)
 {
-  garage_road_model::msg::SideBoundary message;
+  garage_utils_msgs::msg::SideBoundary message;
   message.raw = toPolygon(side.raw);
   message.length = side.length;
   for (const auto & sample : side.samples) {
-    garage_road_model::msg::RoadSample out;
+    garage_utils_msgs::msg::RoadSample out;
     out.x = sample.x;
     out.y = sample.y;
     out.yaw = sample.yaw;
@@ -64,13 +64,13 @@ garage_road_model::msg::SideBoundary toSide(const SideBoundary & side)
 using RoadPaths = std::vector<nav_msgs::msg::Path>;
 
 // 按原始通道下标取中心线，建模失败的通道不占发布数组的位置。
-garage_road_model::msg::RoadModelArray toMessage(
+garage_utils_msgs::msg::RoadModelArray toMessage(
   const std::vector<RoadModelData> & roads,
   const std::vector<RoadPaths> & paths,
   const std::string & frame_id,
   uint64_t revision)
 {
-  garage_road_model::msg::RoadModelArray message;
+  garage_utils_msgs::msg::RoadModelArray message;
   message.header.frame_id = frame_id;
   message.revision = revision;
   message.header.stamp = rclcpp::Clock(RCL_ROS_TIME).now();
@@ -124,7 +124,7 @@ public:
     generation_callback_ = parameter_events_->add_parameter_callback("generate_missing_centerlines",
       [this](const rclcpp::Parameter &) {rebuild(false);});
     centerlines_pub_ = create_publisher<Centerlines>("/centerlines", qos);
-    model_pub_ = create_publisher<garage_road_model::msg::RoadModelArray>("/garage_road_models", qos);
+    model_pub_ = create_publisher<garage_utils_msgs::msg::RoadModelArray>("/garage_road_models", qos);
     marker_pub_ = create_publisher<visualization_msgs::msg::MarkerArray>(
       "/garage_road_model_markers", qos);
     polygon_sub_ = create_subscription<garage_utils_msgs::msg::Polygons>(
@@ -301,7 +301,7 @@ private:
   }
 
   using Centerlines = capella_ros_msg::msg::LaneCenterPaths;
-  rclcpp::Publisher<garage_road_model::msg::RoadModelArray>::SharedPtr model_pub_;
+  rclcpp::Publisher<garage_utils_msgs::msg::RoadModelArray>::SharedPtr model_pub_;
   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr marker_pub_;
   rclcpp::Subscription<garage_utils_msgs::msg::Polygons>::SharedPtr polygon_sub_;
   rclcpp::Subscription<Centerlines>::SharedPtr centerlines_sub_;

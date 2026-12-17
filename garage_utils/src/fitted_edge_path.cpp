@@ -17,7 +17,7 @@ using Road = garage_road_model::RoadModelData;
 using garage_road_model::pointInsidePolygon;
 
 // 请求可能只包含地图中的部分通道。按完整闭环匹配，允许顶点起点和绕向不同。
-bool matchesBoundary(const garage_road_model::msg::RoadModel & model, const Ring & ring)
+bool matchesBoundary(const garage_utils_msgs::msg::RoadModel & model, const Ring & ring)
 {
   Ring perimeter;
   auto append = [&](const auto & point) {
@@ -43,7 +43,7 @@ bool matchesBoundary(const garage_road_model::msg::RoadModel & model, const Ring
 }
 
 Road roadForPath(const Ring & ring, size_t index,
-  const garage_road_model::msg::RoadModelArray * models)
+  const garage_utils_msgs::msg::RoadModelArray * models)
 {
   if (models && models->header.frame_id == "map") {
     for (const auto & item : models->roads) {
@@ -237,7 +237,7 @@ void GeneratePath::process_fitted(const std::vector<geometry_msgs::msg::Polygon>
 void GeneratePath::process_fitted(const std::vector<geometry_msgs::msg::Polygon> & polygons,
   const Point & car, bool inverse, const geometry_msgs::msg::Pose & robot,
   const FootprintCheck & checker, PathSearchReport & report,
-  const garage_road_model::msg::RoadModelArray * models)
+  const garage_utils_msgs::msg::RoadModelArray * models)
 {
   init_params();
   path_.poses.clear();

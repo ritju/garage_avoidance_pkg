@@ -17,7 +17,7 @@ namespace garage_utils_pkg
                 this->tf_buffer_ = std::make_unique<tf2_ros::Buffer>(this->get_clock());
                 this->tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*this->tf_buffer_);                
                 
-                using RoadModels = garage_road_model::msg::RoadModelArray;
+                using RoadModels = garage_utils_msgs::msg::RoadModelArray;
                 road_models_sub_ = create_subscription<RoadModels>(
                     "/garage_road_models", rclcpp::QoS(1).reliable().transient_local(),
                     [this](RoadModels::ConstSharedPtr msg) {
@@ -169,7 +169,7 @@ namespace garage_utils_pkg
                         if (!path_searcher_) {path_searcher_ = new ShortestPathSearch(node_ptr);}
                         if (!path_generator_) {path_generator_ = new GeneratePath(node_ptr);}
 
-                        garage_road_model::msg::RoadModelArray::ConstSharedPtr models;
+                        garage_utils_msgs::msg::RoadModelArray::ConstSharedPtr models;
                         nav2_msgs::msg::Costmap::ConstSharedPtr map;
                         geometry_msgs::msg::PolygonStamped::ConstSharedPtr footprint;
                         {

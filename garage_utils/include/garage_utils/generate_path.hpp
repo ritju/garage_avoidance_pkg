@@ -2,7 +2,7 @@
 #define GARAGE_UTILS__GENERATE_PATH_HPP_
 
 #include "garage_utils/types.hpp"
-#include "garage_road_model/msg/road_model_array.hpp"
+#include "garage_utils_msgs/msg/road_model_array.hpp"
 #include "rclcpp/rclcpp.hpp"
 
 #include "nav_msgs/msg/path.hpp"
@@ -36,7 +36,7 @@ namespace garage_utils_pkg
                 void process_fitted(const std::vector<geometry_msgs::msg::Polygon> & polygons,
                   const Point & car, bool inverse, const geometry_msgs::msg::Pose & robot,
                   const FootprintCheck & checker, PathSearchReport & report,
-                  const garage_road_model::msg::RoadModelArray * models);
+                  const garage_utils_msgs::msg::RoadModelArray * models);
                 int find_polygon_index(const EnhancedPoint& pt1, const EnhancedPoint& pt2, const std::vector<geometry_msgs::msg::Polygon>& polygons);
                 std::pair<Point, Point> find_edge(const EnhancedPoint& pt1, const EnhancedPoint& pt2, const EnhancedRect& rect);
                 nav_msgs::msg::Path generate_path_for_one_segment(const EnhancedPoint& pt1, const EnhancedPoint& pt2, const geometry_msgs::msg::Polygon& polygons);

@@ -9,7 +9,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(ament_cmake REQUIRED)
-find_package(rosidl_default_generators REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
@@ -17,14 +16,6 @@ find_package(nav_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(garage_utils_msgs QUIET)
-
-rosidl_generate_interfaces(${PROJECT_NAME}
-  "msg/RoadSample.msg"
-  "msg/SideBoundary.msg"
-  "msg/RoadModel.msg"
-  "msg/RoadModelArray.msg"
-  DEPENDENCIES std_msgs geometry_msgs nav_msgs
-)
 
 add_library(road_model_core SHARED
   src/polygon_processor.cpp
@@ -51,8 +42,7 @@ if(garage_utils_msgs_FOUND)
   find_package(ament_cmake_python REQUIRED)
   find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
   find_package(pybind11 REQUIRED)
-  ament_get_python_install_dir(PYTHON_INSTALL_DIR)
-  install(FILES src/garage_centerline_fit.py DESTINATION ${PYTHON_INSTALL_DIR})
+  ament_python_install_module(src/garage_centerline_fit.py)
   add_executable(road_model_node
     src/main.cpp
     src/fit_centerlines.cpp
@@ -68,8 +58,6 @@ if(garage_utils_msgs_FOUND)
     garage_utils_msgs
     capella_ros_msg
   )
-  rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} rosidl_typesupport_cpp)
-  target_link_libraries(road_model_node "${cpp_typesupport_target}")
   install(TARGETS road_model_node DESTINATION lib/${PROJECT_NAME})
 else()
   message(WARNING "未找到 garage_utils_msgs，本次只编译算法库和测试")
@@ -97,7 +85,6 @@ if(BUILD_TESTING)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test/test_node_io.cpp")
       ament_add_gtest(test_node_io test/test_node_io.cpp)
       ament_target_dependencies(test_node_io rclcpp geometry_msgs garage_utils_msgs capella_ros_msg)
-      target_link_libraries(test_node_io "${cpp_typesupport_target}")
       set_tests_properties(test_node_io PROPERTIES
         ENVIRONMENT "ROAD_MODEL_NODE=$<TARGET_FILE:road_model_node>")
     endif()

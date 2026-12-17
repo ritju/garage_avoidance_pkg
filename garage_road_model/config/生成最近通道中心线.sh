@@ -347,7 +347,7 @@ def run():
     from nav_msgs.msg import Path
     from geometry_msgs.msg import PoseStamped
     try:
-        from garage_road_model.msg import RoadModelArray
+        from garage_utils_msgs.msg import RoadModelArray
     except ImportError:
         RoadModelArray = None
 

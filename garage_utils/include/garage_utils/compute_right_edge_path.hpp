@@ -216,8 +216,8 @@ private:
   GeneratePath * path_generator_{nullptr};
   std::mutex execution_mutex_;
   std::mutex map_mutex_;
-  garage_road_model::msg::RoadModelArray::ConstSharedPtr road_models_;
-  rclcpp::Subscription<garage_road_model::msg::RoadModelArray>::SharedPtr road_models_sub_;
+  garage_utils_msgs::msg::RoadModelArray::ConstSharedPtr road_models_;
+  rclcpp::Subscription<garage_utils_msgs::msg::RoadModelArray>::SharedPtr road_models_sub_;
   nav2_msgs::msg::Costmap::ConstSharedPtr costmap_;
   geometry_msgs::msg::PolygonStamped::ConstSharedPtr footprint_;
   rclcpp::Subscription<nav2_msgs::msg::Costmap>::SharedPtr costmap_sub_;
